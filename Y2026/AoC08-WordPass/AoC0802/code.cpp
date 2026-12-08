@@ -120,6 +120,34 @@ int32_t main() {
     pass_start += 100000000000000LL;
     pass_start -= 1;
 
+    // S = abcde
+    // L = 5
+
+    // L(1) = L + 1
+    // L(2) = L + 1 + 2
+    // L(3) = L + 1 + 2 + 3
+    // L(N) = L(N-1) + N
+    // L(N) = L + N(N+1)/2
+
+    // S(1) = abcde + a
+    // S(2) = abcdea + cb
+    // S(3) = abcdeacb + edc
+    // S(N) = S(N-1) + append_reverse(S(N-1)[N-1...2N-2]) indices
+    // let's say we have 1th indices, then starting from Nth index, with N elements, what would be the last element index, it would be 2*N-1 ex. 6, 7, 8, 9, 10, 11 -> 6 ... 2*6-1
+    // Now, we are having 0th index, so N-1 index to 2*N-1 - 1 => N-1 ... 2N-2
+
+    // The Ideas goes like this, suppose we have to find Kth index character.
+    // We need to find the Length of string which it lies, like
+    // L(N-1) | K | L(N)
+    // K might be in the N characters, which were append_reversed to L(N-1)
+    // we need to find that character in that function of a_r L(N-1) string
+    // let's say the offset of K is L(N) - 1 - K. that means this offset index is the character that is taken from S(N-1).
+    // S(N-1)[org_K] -> which being reversed and appended to S(N-1) to become S(N)
+    // to get the org_K, we need Kth offset from the end index of S(N) which is L(N) - 1 - K.
+    // So the org_K will be like org_K = N - 1 + Offset => S[org_K] = S[N - 1 + Offset] = S[N - 2 + L(N) - K]
+    // Once we get this org_K index, we can then repeat the function again, now we go fro S(N-2)...S(N-3)... till we go to S itself, then we get the org_K in 'S' which is the character we are looking for in S(N) Kth index
+
+
     long long L = seed.length();
     auto _Len = [&](long long N) { return L + N * (N + 1) / 2; };   // L(N)
 
